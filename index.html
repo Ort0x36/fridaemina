@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frida &amp; Mina | sorvetes e casquinhas artesanais em Pinheiros, São Paulo</title>
+<meta name="description" content="Frida &amp; Mina, sorveteria artesanal em Pinheiros, São Paulo, desde 2013. Sorvete e casquinha feitos por nós na R. Artur de Azevedo, 1147. Monte seu pote para levar ou para a festa e mande pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fridaemina.vercel.app/">
+<meta name="theme-color" content="#c4644e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Frida &amp; Mina">
+<meta property="og:title" content="Frida &amp; Mina | sorvetes e casquinhas artesanais, desde 2013">
+<meta property="og:description" content="Pinheiros, R. Artur de Azevedo, 1147. Escolha os sabores, monte o pote para levar ou para a festa e a encomenda chega pronta no WhatsApp.">
+<meta property="og:url" content="https://fridaemina.vercel.app/">
+<meta property="og:image" content="https://fridaemina.vercel.app/og-image.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Shrikhand&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"IceCreamShop",
+ "name":"Frida & Mina",
+ "alternateName":"Frida & Mina Sorveteria",
+ "description":"Sorvetes e casquinhas artesanais, desde 2013, em Pinheiros, São Paulo.",
+ "url":"https://fridaemina.vercel.app/",
+ "image":"https://fridaemina.vercel.app/og-image.jpg",
+ "logo":"https://fridaemina.vercel.app/favicon.svg",
+ "telephone":"+55 11 2579-1444",
+ "foundingDate":"2013",
+ "address":{"@type":"PostalAddress","streetAddress":"R. Artur de Azevedo, 1147","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"05404-013","addressCountry":"BR"},
+ "geo":{"@type":"GeoCoordinates","latitude":-23.5632226,"longitude":-46.6825186},
+ "hasMap":"https://www.google.com/maps/place/Frida+%26+Mina+Sorveteria/@-23.5632226,-46.6825186,17z",
+ "openingHoursSpecification":[
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"12:00","closes":"22:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"11:00","closes":"22:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"21:00"}
+ ],
+ "servesCuisine":"Sorvete artesanal",
+ "sameAs":["https://www.instagram.com/fridaemina/"]
+}
+</script>
+<style>
+:root{
+ --terra:#c4644e; --coral:#b0403a; --rosa:#f0c4b4; --rosa2:#e9a996; --mostarda:#e7cb8a; --mostarda2:#f3dfae;
+ --piscina:#9eced0; --piscina2:#cfe8e6; --vinho:#6f3a48; --creme:#f7ecdc; --papel:#fbf5ec; --tinta:#2b1813; --tinta2:#5b4038;
+ --sans:"Epilogue",system-ui,-apple-system,"Segoe UI",sans-serif; --display:"Shrikhand",Georgia,serif;
+ --raio:22px; --max:1180px; --gut:clamp(18px,4vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--tinta);background:var(--papel)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--vinho);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{line-height:1.08;font-weight:400}
+h2{font-family:var(--display);font-size:clamp(2.1rem,4.6vw,3.4rem);color:var(--vinho);letter-spacing:.005em;text-wrap:balance}
+h3{font-family:var(--sans);font-weight:800;font-size:1.25rem;line-height:1.25}
+.olho{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;color:var(--coral);margin-bottom:12px}
+.olho::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+.lead{font-size:1.15rem;color:var(--tinta2);max-width:38em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:1.02rem;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;text-align:center;line-height:1.2}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-1{background:var(--vinho);color:#fff;box-shadow:0 6px 0 #4a2430}
+.btn-1:hover{box-shadow:0 8px 0 #4a2430}
+.btn-2{background:transparent;border-color:var(--vinho);color:var(--vinho)}
+.btn-wa{background:#1f7a4d;color:#fff;box-shadow:0 6px 0 #145335}
+.btn-sm{min-height:44px;padding:8px 18px;font-size:.95rem}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:50;background:rgba(251,245,236,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(111,58,72,.12)}
+.topo .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
+.marca{display:flex;align-items:center;flex:none;width:178px;color:var(--tinta)}
+.marca svg{width:100%;height:auto}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:.98rem;padding:10px 12px;border-radius:999px;transition:background .2s}
+.nav a:hover{background:var(--mostarda2)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--piscina2);color:#1d4b49;white-space:nowrap}
+.status i{width:9px;height:9px;border-radius:50%;background:#2f8a62;box-shadow:0 0 0 0 rgba(47,138,98,.6);animation:pulsa 2s infinite}
+.status.fechado{background:#f1dcd6;color:#7b2d25}.status.fechado i{background:#b0403a;animation:none}
+@keyframes pulsa{70%{box-shadow:0 0 0 8px rgba(47,138,98,0)}100%{box-shadow:0 0 0 0 rgba(47,138,98,0)}}
+.panino{display:none;width:48px;height:48px;border-radius:14px;border:2px solid var(--vinho);background:transparent;cursor:pointer;margin-left:auto;align-items:center;justify-content:center}
+.panino span{display:block;width:20px;height:2px;background:var(--vinho);position:relative;transition:background .2s}
+.panino span::before,.panino span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--vinho);transition:transform .25s}
+.panino span::before{top:-6px}.panino span::after{top:6px}
+.menu-aberto .panino span{background:transparent}
+.menu-aberto .panino span::before{transform:translateY(6px) rotate(45deg)}
+.menu-aberto .panino span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 0;background:var(--creme);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-grid>*{min-width:0}
+.hero h1{font-family:var(--display);font-size:clamp(2.7rem,6.4vw,5.1rem);color:var(--vinho);line-height:1.02;margin:6px 0 18px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero .lead{margin-bottom:26px}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px}
+.selos{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.selos li{background:#fff;border:1px solid rgba(111,58,72,.15);padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600}
+.selos b{color:var(--coral)}
+.hero-foto{position:relative;max-width:470px;width:100%;justify-self:center}
+.hero-foto .bola-foto{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(111,58,72,.25))}
+.giro{position:absolute;right:-6%;top:-4%;width:34%;min-width:110px;aspect-ratio:1;animation:gira 26s linear infinite}
+.giro svg{width:100%;height:100%}
+.giro text{font-family:var(--sans);font-weight:800;font-size:10.5px;letter-spacing:.18em;fill:var(--vinho);text-transform:uppercase}
+@keyframes gira{to{transform:rotate(360deg)}}
+.listras{display:block;width:100%;height:clamp(70px,9vw,120px);margin-top:clamp(28px,5vw,56px)}
+.listras .l{animation:onda 14s ease-in-out infinite alternate}
+.listras .l2{animation-duration:18s}.listras .l3{animation-duration:11s}
+@keyframes onda{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+
+/* vitrine */
+section{scroll-margin-top:80px}
+.sec{padding:clamp(64px,9vw,112px) 0}
+.cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;margin-bottom:34px}
+.cab>div{min-width:0;max-width:640px}
+.setas{display:flex;gap:10px}
+.seta{width:48px;height:48px;border-radius:50%;border:2px solid var(--vinho);background:#fff;color:var(--vinho);cursor:pointer;display:grid;place-items:center;transition:background .2s,opacity .2s}
+.seta:hover:not(:disabled){background:var(--mostarda2)}
+.seta:disabled{opacity:.35;cursor:default}
+.seta svg{width:20px;height:20px}
+.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 18px;scroll-padding:0 2px}
+.trilho::-webkit-scrollbar{display:none}
+.sabor{flex:0 0 228px;scroll-snap-align:start;background:#fff;border-radius:var(--raio);padding:18px 18px 16px;border:1px solid rgba(111,58,72,.12);display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s;min-width:0}
+.sabor:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 14px 30px rgba(111,58,72,.14)}
+.sabor svg{width:118px;height:auto;margin:4px auto 6px;display:block;overflow:visible}
+.sabor h3{font-size:1.08rem}
+.sabor p{font-size:.95rem;color:var(--tinta2);line-height:1.45;flex:1}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:800;background:var(--piscina2);color:#1d4b49;padding:3px 10px;border-radius:999px}
+.add{margin-top:8px;min-height:44px;border-radius:999px;border:2px solid var(--vinho);background:transparent;color:var(--vinho);font-weight:700;cursor:pointer;font-size:.95rem;transition:background .2s,color .2s}
+.add[aria-pressed=true]{background:var(--vinho);color:#fff}
+.nota-vitrine{margin-top:12px;font-size:.98rem;color:var(--tinta2)}
+
+/* monte o pote */
+.monte{background:var(--vinho);color:#fff;position:relative;overflow:hidden}
+.monte h2{color:var(--mostarda)}
+.monte .olho{color:var(--rosa)}
+.monte .lead{color:#f3e2dc}
+.monte-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.monte-grid>*{min-width:0}
+.palco{position:sticky;top:96px;background:var(--creme);border-radius:32px;padding:26px 22px 22px;color:var(--tinta);text-align:center}
+.palco svg.pote{width:min(100%,300px);height:auto;margin:0 auto;display:block;overflow:visible}
+.camada{transition:transform .55s cubic-bezier(.3,1.4,.5,1),fill .3s;transform-box:fill-box;transform-origin:50% 100%}
+.palco-legenda{font-weight:700;margin-top:8px;min-height:1.6em}
+.extras-vis{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:34px;margin-top:8px}
+.extras-vis svg{width:20px;height:30px}
+.extras-vis .sd{width:28px;height:28px}
+.form{display:grid;gap:22px}
+fieldset{border:0;min-width:0}
+legend{font-weight:800;font-size:1.08rem;margin-bottom:10px;color:#fff;padding:0}
+legend small{font-weight:500;color:#e8cfc8;margin-left:6px;font-size:.9rem}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px;clear:both}
+.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.28);cursor:pointer;font-weight:600;font-size:.98rem;transition:background .2s,border-color .2s;line-height:1.25}
+.opcoes label:hover{border-color:var(--mostarda)}
+.opcoes input:checked+label{background:var(--mostarda);border-color:var(--mostarda);color:var(--tinta)}
+.opcoes input:focus-visible+label{outline:3px solid #fff;outline-offset:2px}
+.opcoes input:disabled+label{opacity:.4;cursor:not-allowed}
+.ponto{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dias>div{min-width:0}
+.dias input{position:absolute;opacity:0;pointer-events:none}
+.dias label{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;border-radius:16px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.28);cursor:pointer;line-height:1.15;padding:6px 2px}
+.dias label small{font-size:.78rem;opacity:.85}
+.dias label b{font-size:1.2rem}
+.dias input:checked+label{background:var(--mostarda);border-color:var(--mostarda);color:var(--tinta)}
+.dias input:focus-visible+label{outline:3px solid #fff;outline-offset:2px}
+.linha2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.linha2>*{min-width:0}
+.campo label{display:block;font-weight:700;margin-bottom:6px}
+.campo input,.campo select,.campo textarea{width:100%;min-width:0;min-height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.95);color:var(--tinta);padding:10px 14px;font-size:1rem;-webkit-appearance:none;appearance:none}
+.campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236f3a48' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px;padding-right:36px}
+.campo textarea{min-height:84px;resize:vertical}
+.passo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.08);border-radius:16px;padding:10px 12px 10px 16px}
+.passo span{font-weight:600;line-height:1.3}
+.passo span small{display:block;font-weight:400;color:#e8cfc8;font-size:.88rem}
+.cont{display:flex;align-items:center;gap:6px;flex:none}
+.cont button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+.cont button:hover{border-color:var(--mostarda)}
+.cont output{min-width:2.2em;text-align:center;font-weight:800;font-size:1.15rem}
+.resumo{background:var(--creme);color:var(--tinta);border-radius:22px;padding:18px}
+.resumo h3{font-size:1rem;margin-bottom:8px;color:var(--vinho)}
+.previa-msg{white-space:pre-wrap;font-family:var(--sans);font-size:.97rem;line-height:1.5;max-height:240px;overflow:auto;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:14px;border:1px solid rgba(111,58,72,.15)}
+.resumo .acoes{display:flex;flex-wrap:wrap;gap:10px}
+.aviso{font-size:.92rem;background:#fff3c9;color:#5a4300;border-radius:12px;padding:10px 12px;margin-top:12px}
+.copiado{font-size:.92rem;color:var(--tinta2);margin-top:8px;min-height:1.2em}
+.apps{margin-top:6px;font-size:.98rem;color:#f3e2dc}
+.apps a{color:var(--mostarda);font-weight:700}
+.erro{color:#ffd9cf;font-weight:700;font-size:.95rem}
+
+/* sanduíche */
+.sand{background:var(--mostarda2)}
+.sand-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sand-grid>*{min-width:0}
+.recorte{border-radius:46% 54% 40% 60% / 52% 44% 56% 48%;overflow:hidden;box-shadow:0 20px 40px rgba(111,58,72,.18);animation:respira 9s ease-in-out infinite alternate}
+.recorte img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@keyframes respira{to{border-radius:56% 44% 52% 48% / 44% 56% 44% 56%}}
+.citacao{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2rem);color:var(--terra);line-height:1.2;margin:14px 0 18px}
+.fonte{font-size:.92rem;color:var(--tinta2);margin-bottom:22px}
+
+/* signo */
+.signo{background:var(--papel)}
+.signo-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.signo-grid>*{min-width:0}
+.signo-foto{position:relative}
+.signo-foto{margin:0}.signo-foto img{width:100%;border-radius:32px;box-shadow:0 18px 36px rgba(111,58,72,.14);transform:rotate(-2deg)}.signo-foto figcaption{font-size:.92rem;color:var(--tinta2);margin-top:14px}
+.agora-signo{font-family:var(--display);color:var(--terra);font-size:clamp(2.2rem,5vw,3.6rem);line-height:1;margin:8px 0 4px}
+.datas-signo{font-weight:700;color:var(--tinta2);margin-bottom:18px}
+.roda{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:22px 0 24px;list-style:none}
+.roda li{min-width:0;text-align:center;border-radius:14px;padding:9px 4px;background:#fff;border:1px solid rgba(111,58,72,.14);font-size:.86rem;font-weight:600;line-height:1.2}
+.roda li small{display:block;font-weight:400;color:var(--tinta2);font-size:.74rem;margin-top:2px}
+.roda li.ativo{background:var(--terra);border-color:var(--terra);color:#fff}
+.roda li.ativo small{color:#ffe9e2}
+
+/* galeria */
+.galeria{background:var(--creme)}
+.trilho-g{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px;align-items:flex-start}
+.trilho-g::-webkit-scrollbar{display:none}
+.foto{flex:0 0 auto;width:300px;scroll-snap-align:start;margin:0}
+.foto:nth-child(even){margin-top:46px}
+.foto .moldura{overflow:hidden;border-radius:26px;background:#e9d9c4}
+.foto.alta .moldura{border-radius:160px 160px 26px 26px}
+.foto.bola .moldura{border-radius:50%}
+.foto img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s}
+.foto.bola img{aspect-ratio:1}
+.foto:hover img{transform:scale(1.05)}
+.foto figcaption{font-size:.95rem;color:var(--tinta2);margin-top:10px;line-height:1.4}
+.foto figcaption b{color:var(--tinta)}
+
+/* casa */
+.casa{position:relative;background:var(--papel)}
+.faixa{border-radius:28px;overflow:hidden;margin-bottom:clamp(32px,5vw,56px)}
+.faixa img{width:100%;aspect-ratio:1080/420;object-fit:cover;object-position:50% 30%}
+.casa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:22px}
+.casa-grid>*{min-width:0}
+.cartao{background:#fff;border-radius:var(--raio);padding:26px;border:1px solid rgba(111,58,72,.12)}
+.cartao .num{font-family:var(--display);font-size:2.8rem;color:var(--terra);line-height:1}
+.cartao p{color:var(--tinta2);margin-top:8px}
+.cartao.gentil{background:var(--piscina2);border-color:transparent}
+.cartao.gentil q{font-family:var(--display);font-size:1.35rem;color:#1d4b49;line-height:1.3;display:block;quotes:none}
+
+/* onde */
+.onde{background:var(--terra);color:#fff}
+.onde h2{color:#fff}
+.onde .olho{color:var(--mostarda)}
+.onde-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:stretch}
+.onde-grid>*{min-width:0}
+.end{font-size:1.2rem;font-weight:700;margin:6px 0 4px}
+.end-sub{color:#fde6de;margin-bottom:20px}
+.horas{list-style:none;background:rgba(255,255,255,.12);border-radius:20px;padding:8px 6px;margin-bottom:18px}
+.horas li{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-radius:12px}
+.horas li.hoje{background:#fff;color:var(--vinho);font-weight:800}
+.status-grande{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;background:#fff;color:var(--vinho);border-radius:999px;padding:9px 16px;margin-bottom:18px}
+.status-grande i{width:10px;height:10px;border-radius:50%;background:#2f8a62}
+.status-grande.fechado i{background:var(--coral)}
+.delivery{color:#fde6de;margin-bottom:20px;font-size:1rem}
+.delivery a{color:#fff;font-weight:700}
+.onde .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.onde .btn-2{border-color:#fff;color:#fff}
+.mapa{border-radius:28px;overflow:hidden;min-height:340px;background:#e9b9aa;border:4px solid rgba(255,255,255,.35)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+/* rodapé */
+.rodape{background:var(--tinta);color:#f1e3dc;padding:56px 0 40px}
+.rodape .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+.rodape .wrap>*{min-width:0}
+.rodape .marca{width:200px;color:#fff;margin-bottom:12px}
+.rodape h3{font-size:1rem;color:var(--mostarda);margin-bottom:8px}
+.rodape a{color:#fff}
+.rodape p,.rodape li{font-size:.98rem;line-height:1.7}
+.rodape ul{list-style:none}
+.credito{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:.92rem;color:#cdb8b0}
+
+/* barra do celular */
+.barra-cel{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1060px){
+ .nav a{padding:10px 8px;font-size:.94rem}
+ .topo .status{display:none}
+}
+@media (max-width:900px){
+ .panino{display:inline-flex}
+ .nav{position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:14px var(--gut) 22px;background:var(--papel);border-bottom:1px solid rgba(111,58,72,.15);box-shadow:0 18px 30px rgba(43,24,19,.12);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,visibility .25s,transform .25s}
+ .menu-aberto .nav{opacity:1;visibility:visible;transform:none}
+ .nav a{padding:14px 12px;font-size:1.08rem}
+ .topo .status{display:inline-flex;margin-left:auto}
+ .panino{margin-left:0}
+ .hero-grid,.monte-grid,.sand-grid,.signo-grid,.onde-grid{grid-template-columns:minmax(0,1fr)}
+ .hero-foto{max-width:380px}
+ .palco{position:relative;top:0}
+ .casa-grid{grid-template-columns:minmax(0,1fr)}
+ .rodape .wrap{grid-template-columns:minmax(0,1fr)}
+ .signo-foto{max-width:440px}
+}
+@media (max-width:640px){
+ body{font-size:17px;padding-bottom:84px}
+ .marca{width:140px}
+ .topo .status{font-size:.8rem;padding:6px 10px}
+ .barra-cel{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,245,236,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(111,58,72,.15);transition:opacity .2s,visibility .2s}
+ .barra-cel .btn{flex:1;min-height:50px;padding:10px 12px;font-size:.98rem}
+ .menu-aberto .barra-cel{opacity:0;visibility:hidden}
+ .sabor{flex-basis:208px}
+ .foto{width:250px}
+ .foto:nth-child(even){margin-top:30px}
+ .roda{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dias{gap:5px}
+ .dias label{min-height:60px;border-radius:12px}
+ .dias label b{font-size:1.05rem}
+ .linha2{grid-template-columns:minmax(0,1fr)}
+ .resumo .acoes .btn{flex:1 1 100%}
+ .setas{display:none}
+ .faixa img{aspect-ratio:16/9}
+ .giro{right:-2%;top:-6%}
+}
+@media (max-width:370px){
+ .marca{width:122px}
+ .topo .status b{display:none}
+ .dias label small{font-size:.7rem}
+ .barra-cel{gap:8px;padding-left:10px;padding-right:10px}
+ .barra-cel .btn{font-size:.9rem;padding:8px 8px;gap:6px}
+ .barra-cel .btn svg{width:18px;height:18px}
+}
+@media (max-width:420px){
+ .roda{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+ <div class="wrap">
+  <a class="marca" href="#inicio" aria-label="Frida &amp; Mina, início"><svg viewBox="-4 -6 212 74" role="img" aria-label="Frida &amp; Mina"><g fill="none" style="stroke:#2b1813" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0.0 0)" d="M0 0.5V40M0 0.5H11M0 18H9"/><path transform="translate(18.0 0)" d="M0 40V0.5H5C12.5 0.5 12.5 19 5 19H0M5.5 19L12 40"/><path transform="translate(40.5 0)" d="M-3.5 0.5H3.5M0 0.5V40M-3.5 40H3.5"/><path transform="translate(51.0 0)" d="M0 0.5V40H3C15.5 40 15.5 0.5 3 0.5Z"/><path transform="translate(70.5 0)" d="M0 40L6.5 0.5L13 40M2.3 26H10.7"/><path transform="translate(135.5 0)" d="M0 40V0.5L7.5 26L15 0.5V40"/><path transform="translate(161.0 0)" d="M-3.5 0.5H3.5M0 0.5V40M-3.5 40H3.5"/><path transform="translate(171.5 0)" d="M0 40V0.5L12 40V0.5"/><path transform="translate(190.5 0)" d="M0 40L6.5 0.5L13 40M2.3 26H10.7"/></g><g transform="translate(86.5 -4) scale(.5)"><path d="M50 4a19 19 0 0 1 18.4 23.8A16.5 16.5 0 0 1 77 60H23a16.5 16.5 0 0 1 8.6-32.2A19 19 0 0 1 50 4z" style="fill:#2b1813"/><path d="M24 58h52L50 138z" style="fill:#2b1813"/><path d="M67 106C55 90 41 72 43 51C44 37 59 37 58 50C57 63 38 72 38 89C38 105 56 109 66 89" fill="none" style="stroke:#fbf5ec" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></a>
+  <nav class="nav" id="menu" aria-label="Principal">
+   <a href="#vitrine">Sabores</a>
+   <a href="#monte">Monte seu pote</a>
+   <a href="#sanduiche">Sanduíche</a>
+   <a href="#signo">Seu signo</a>
+   <a href="#casa">A casa</a>
+   <a href="#onde">Onde estamos</a>
+  </nav>
+  <span class="status" id="status-topo" aria-live="polite"><i></i><b>Horário</b></span>
+  <button class="panino" id="panino" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+ </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="olho">Pinheiros, desde 2013</p>
+   <h1>Sorvete e casquinha feitos <em>aqui mesmo</em>.</h1>
+   <p class="lead">Na Artur de Azevedo, 1147, a casquinha sai da nossa cozinha e o sorvete chega à vitrine em sabores como morango balsâmico, caramelo com flor de sal e cupuaçu com chocolate. Para levar para casa ou para a festa, é só montar o pote aqui.</p>
+   <div class="hero-acoes">
+    <a class="btn btn-1" href="#monte" data-ev="hero_monte">Monte seu pote</a>
+    <a class="btn btn-2" href="#onde" data-ev="hero_onde"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Como chegar</a>
+   </div>
+   <ul class="selos">
+    <li><b>4,6</b> no Google</li>
+    <li><b>51 mil</b> no Instagram</li>
+    <li>Empresa que acolhe a comunidade LGBTQ+</li>
+   </ul>
+  </div>
+  <div class="hero-foto">
+   <svg class="bola-foto" viewBox="0 0 100 120" role="img" aria-label="Casquinha com sorvete de cookie na frente do cobogó da loja">
+    <defs><clipPath id="clip-bola"><circle cx="50" cy="25" r="22"/><circle cx="27" cy="45" r="21"/><circle cx="73" cy="45" r="21"/><rect x="6" y="40" width="88" height="78" rx="16"/></clipPath></defs>
+    <rect x="6" y="40" width="88" height="78" rx="16" style="fill:var(--mostarda)" transform="translate(3 3)"/>
+    <circle cx="50" cy="25" r="22" style="fill:var(--mostarda)" transform="translate(3 3)"/><circle cx="27" cy="45" r="21" style="fill:var(--mostarda)" transform="translate(3 3)"/><circle cx="73" cy="45" r="21" style="fill:var(--mostarda)" transform="translate(3 3)"/>
+    <image href="img/casquinha-cobogo.jpg" x="0" y="0" width="100" height="120" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-bola)"/>
+   </svg>
+   <div class="giro" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" style="fill:var(--papel)"/><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none"/><text><textPath href="#circ">casquinhas artesanais · desde 2013 ·</textPath></text><g transform="translate(47 36) scale(.26)"><path d="M50 4a19 19 0 0 1 18.4 23.8A16.5 16.5 0 0 1 77 60H23a16.5 16.5 0 0 1 8.6-32.2A19 19 0 0 1 50 4z" style="fill:#6f3a48"/><path d="M24 58h52L50 138z" style="fill:#6f3a48"/><path d="M67 106C55 90 41 72 43 51C44 37 59 37 58 50C57 63 38 72 38 89C38 105 56 109 66 89" fill="none" style="stroke:#fbf5ec" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+   </div>
+  </div>
+ </div>
+ <svg class="listras" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="1200" height="120" style="fill:var(--terra)"/>
+  <path class="l l2" d="M-100 30C100 0 260 60 460 34S820 0 1000 28 1300 40 1300 40V120H-100Z" style="fill:var(--rosa2)"/>
+  <path class="l" d="M-100 58C140 30 300 84 520 60S860 28 1060 54 1300 60 1300 60V120H-100Z" style="fill:var(--mostarda)"/>
+  <path class="l l3" d="M-100 74C120 56 320 98 560 80S900 54 1100 78 1300 84 1300 84" fill="none" style="stroke:var(--piscina)" stroke-width="7"/>
+  <path class="l l2" d="M-100 92C160 74 340 112 600 96S940 76 1300 98V120H-100Z" style="fill:var(--coral)"/>
+  <path class="l" d="M-100 104C140 92 380 122 640 108S1000 92 1300 110" fill="none" style="stroke:var(--piscina)" stroke-width="5"/>
+ </svg>
+</section>
+
+<section class="sec vitrine" id="vitrine">
+ <div class="wrap">
+  <div class="cab">
+   <div class="rv">
+    <p class="olho">Na vitrine</p>
+    <h2>Uni-duni-tê, qual sabor você vai escolher?</h2>
+    <p class="lead">Sabores que passaram pela nossa vitrine neste mês. Toque em "pôr no pote" e ele já entra na sua encomenda.</p>
+   </div>
+   <div class="setas"><button class="seta" type="button" id="v-ant" aria-label="Sabores anteriores"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button class="seta" type="button" id="v-prox" aria-label="Próximos sabores"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7.5 4l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="trilho" id="trilho-sabores" tabindex="0" aria-label="Sabores"></div>
+  <p class="nota-vitrine">A vitrine muda sempre. Quer saber o que tem hoje? Pergunte no WhatsApp quando mandar a encomenda.</p>
+ </div>
+</section>
+
+<section class="sec monte" id="monte">
+ <div class="wrap">
+  <div class="cab"><div class="rv">
+   <p class="olho">Para levar ou para a festa</p>
+   <h2>Monte seu pote</h2>
+   <p class="lead">Escolha até três sabores, o dia e o horário de retirada, some casquinhas avulsas e sanduíches. A encomenda chega pronta no nosso WhatsApp e a gente confirma o tamanho do pote e o valor.</p>
+  </div></div>
+  <div class="monte-grid">
+   <div class="palco" aria-hidden="true">
+    <svg class="pote" viewBox="0 0 220 230">
+     <defs>
+      <clipPath id="clip-pote"><path d="M34 86h152l-14 124q-1 10-11 10H59q-10 0-11-10z"/></clipPath>
+      <pattern id="pedacos" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.7" fill="#3b2219"/><circle cx="10" cy="10" r="1.3" fill="#3b2219"/></pattern>
+     </defs>
+     <g id="topo-bolas"></g>
+     <g clip-path="url(#clip-pote)">
+      <rect x="20" y="80" width="180" height="150" fill="#f2e6d4"/>
+      <rect class="camada" id="c0" x="20" y="166" width="180" height="56" fill="#e7cb8a" style="transform:scaleY(0)"/>
+      <rect class="camada" id="c1" x="20" y="120" width="180" height="48" fill="#f0c4b4" style="transform:scaleY(0)"/>
+      <rect class="camada" id="c2" x="20" y="80" width="180" height="42" fill="#9eced0" style="transform:scaleY(0)"/>
+      <rect class="camada" id="p0" x="20" y="166" width="180" height="56" fill="url(#pedacos)" style="transform:scaleY(0)"/>
+      <rect class="camada" id="p1" x="20" y="120" width="180" height="48" fill="url(#pedacos)" style="transform:scaleY(0)"/>
+      <rect class="camada" id="p2" x="20" y="80" width="180" height="42" fill="url(#pedacos)" style="transform:scaleY(0)"/>
+     </g>
+     <path d="M34 86h152l-14 124q-1 10-11 10H59q-10 0-11-10z" fill="none" stroke="#b8946a" stroke-width="3"/>
+     <rect x="28" y="80" width="164" height="12" rx="6" fill="#c9a77c"/>
+    </svg>
+    <p class="palco-legenda" id="legenda-pote">Escolha até três sabores</p>
+    <div class="extras-vis" id="extras-vis"></div>
+   </div>
+
+   <form class="form" id="form-pote" novalidate>
+    <fieldset>
+     <legend>1. É para</legend>
+     <div class="opcoes">
+      <input type="radio" name="tipo" id="t-levar" value="levar" checked><label for="t-levar">Levar para casa</label>
+      <input type="radio" name="tipo" id="t-festa" value="festa"><label for="t-festa">Festa ou encontro</label>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend>2. Sabores <small id="conta-sabores">0 de 3</small></legend>
+     <div class="opcoes" id="op-sabores"></div>
+     <p class="erro" id="erro-sabores" hidden>Escolha pelo menos um sabor (ou peça só as casquinhas e os sanduíches).</p>
+    </fieldset>
+    <fieldset>
+     <legend>3. Dia da retirada</legend>
+     <div class="dias" id="dias"></div>
+    </fieldset>
+    <div class="linha2">
+     <div class="campo"><label for="hora">Horário</label><select id="hora"></select></div>
+     <div class="campo" id="campo-pessoas" hidden><label for="pessoas">Quantas pessoas</label><select id="pessoas"></select></div>
+    </div>
+    <fieldset>
+     <legend>4. Para acompanhar</legend>
+     <div style="display:grid;gap:10px">
+      <div class="passo"><span>Casquinhas avulsas<small>As nossas, feitas na casa</small></span><div class="cont" data-cont="casq"><button type="button" data-d="-1" aria-label="Menos casquinhas">−</button><output id="n-casq">0</output><button type="button" data-d="1" aria-label="Mais casquinhas">+</button></div></div>
+      <div class="passo"><span>Sanduíches de sorvete<small>Biscoito com o nosso carimbo</small></span><div class="cont" data-cont="sand"><button type="button" data-d="-1" aria-label="Menos sanduíches">−</button><output id="n-sand">0</output><button type="button" data-d="1" aria-label="Mais sanduíches">+</button></div></div>
+     </div>
+    </fieldset>
+    <div class="linha2">
+     <div class="campo"><label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" placeholder="Como podemos te chamar"></div>
+     <div class="campo"><label for="obs">Observação</label><input id="obs" placeholder="Ex.: festa às 16h, sem lactose"></div>
+    </div>
+    <div class="resumo">
+     <h3>Sua mensagem</h3>
+     <pre class="previa-msg" id="previa" tabindex="0"></pre>
+     <div class="acoes">
+      <button type="button" class="btn btn-wa" id="enviar" data-ev="pote_enviar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg> Enviar pelo WhatsApp</button>
+      <button type="button" class="btn btn-2 btn-sm" id="copiar">Copiar texto</button>
+     </div>
+     <p class="aviso" id="aviso-wa" hidden>Prévia: este botão vai abrir o WhatsApp da Frida &amp; Mina quando o site estiver no ar.</p>
+     <p class="copiado" id="copiado" aria-live="polite"></p>
+    </div>
+    <p class="apps">Quer receber agora em casa? A gente também está no <a href="https://www.ifood.com.br/delivery/sao-paulo-sp/frida--mina-sorveteria-pinheiros" target="_blank" rel="noopener" data-ev="ifood">iFood</a> e no <a href="https://oia.99app.com/dlp9/xWiFzp" target="_blank" rel="noopener" data-ev="99food">99Food</a>.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="sec sand" id="sanduiche">
+ <div class="wrap sand-grid">
+  <div class="recorte rv"><img src="img/sanduiche.jpg" width="1100" height="1376" loading="lazy" alt="Sanduíches de sorvete da Frida &amp; Mina com biscoito carimbado com o logo e embalagens laranja e rosa"></div>
+  <div class="rv">
+   <p class="olho">Já provou?</p>
+   <h2>Sanduíche de sorvete</h2>
+   <p class="citacao">"Já provou sanduíche de sorvete? Mas e o NOSSO sanduíche de sorvete, você já provou?"</p>
+   <p class="fonte">Do nosso Instagram, em 26 de novembro. O biscoito leva o carimbo da casquinha e vem na caixinha com bolinhas.</p>
+   <button type="button" class="btn btn-1" id="add-sand" data-ev="sand_add">Pôr um sanduíche na encomenda</button>
+  </div>
+ </div>
+</section>
+
+<section class="sec signo" id="signo">
+ <div class="wrap signo-grid">
+  <figure class="signo-foto rv">
+   <img src="img/signo-escorpiao.jpg" width="800" height="668" loading="lazy" alt="Bola de sorvete com grãos de café no post Seu signo, seu sorvete, de Escorpião">
+   <figcaption>No post de Escorpião, a bola recortada no formato da nossa casquinha.</figcaption>
+  </figure>
+  <div class="rv">
+   <p class="olho">Seu signo, seu sorvete</p>
+   <h2>Agora é temporada de</h2>
+   <p class="agora-signo" id="signo-nome">Sagitário</p>
+   <p class="datas-signo" id="signo-datas">22/11 a 21/12</p>
+   <p class="lead" id="signo-texto">A cada signo a gente posta os sabores que combinam com ele.</p>
+   <ul class="roda" id="roda"></ul>
+   <a class="btn btn-2" id="signo-link" href="https://www.instagram.com/fridaemina/" target="_blank" rel="noopener" data-ev="signo_ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg> Ver os sabores no Instagram</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec galeria" id="galeria">
+ <div class="wrap">
+  <div class="cab">
+   <div class="rv"><p class="olho">Do nosso Instagram</p><h2>Sol saiu, sol se foi</h2></div>
+   <div class="setas"><button class="seta" type="button" id="g-ant" aria-label="Fotos anteriores"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button class="seta" type="button" id="g-prox" aria-label="Próximas fotos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7.5 4l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="trilho-g" id="trilho-g" tabindex="0" aria-label="Fotos">
+   <figure class="foto alta"><div class="moldura"><img src="img/casquinha-crocante.jpg" width="720" height="1040" loading="lazy" alt="Casquinha com duas bolas, chocolate e um sabor cremoso com crocante"></div><figcaption><b>Casquinha de duas bolas.</b> A casquinha também é nossa.</figcaption></figure>
+   <figure class="foto"><div class="moldura"><img src="img/potinhos.jpg" width="720" height="899" loading="lazy" alt="Nove potinhos de sorvete de sabores diferentes vistos de cima"></div><figcaption><b>Uni-duni-tê.</b> Nove sabores, um em cada potinho.</figcaption></figure>
+   <figure class="foto bola"><div class="moldura"><img src="img/sorbet-goiaba.jpg" width="720" height="900" loading="lazy" alt="Bola de sorbet de goiaba saindo da cuba"></div><figcaption><b>Sorbet de goiaba:</b> fruta, água, açúcar e só.</figcaption></figure>
+   <figure class="foto alta"><div class="moldura"><img src="img/casquinha-1147.jpg" width="620" height="1100" loading="lazy" alt="Casquinha com sorbet vermelho e amarelo na porta do número 1147"></div><figcaption><b>Feriado?</b> Sorvete sim ou com certeza.</figcaption></figure>
+   <figure class="foto"><div class="moldura"><img src="img/cuba-flocos.jpg" width="720" height="960" loading="lazy" alt="Sorvete de flocos sendo servido da cuba"></div><figcaption><b>Cidreira e flocos</b> lado a lado na vitrine.</figcaption></figure>
+   <figure class="foto bola"><div class="moldura"><img src="img/vitrine-cubas.jpg" width="900" height="1125" loading="lazy" alt="Duas cubas de sorvete cremoso, uma clara e uma de caramelo"></div><figcaption><b>Delivery ou balcão?</b> Os favoritos estão na vitrine.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec casa" id="casa">
+ <div class="wrap">
+  <div class="faixa rv"><img src="img/fachada-listras.jpg" width="1080" height="560" loading="lazy" alt="Fachada da Frida &amp; Mina pintada com listras onduladas em terracota, rosa, amarelo e azul"></div>
+  <div class="cab"><div class="rv">
+   <p class="olho">A casa</p>
+   <h2>A família toda na nossa calçada</h2>
+   <p class="lead">Fim de semana e aquele programinha que a gente ama. A fachada listrada fica na Artur de Azevedo, pertinho do metrô Fradique Coutinho, com banco na calçada e a vitrine aberta para a rua.</p>
+  </div></div>
+  <div class="casa-grid">
+   <div class="cartao rv"><p class="num">2013</p><p>O ano em que a Frida &amp; Mina abriu. Em 2023 a gente fez 10 anos e contou a história na série #Frida10anos.</p></div>
+   <div class="cartao gentil rv"><q>Você pede com um sorriso e a gente prepara a sua casquinha com um sorriso de volta.</q><p>Gentileza é o nosso mantra, dos dois lados do balcão.</p></div>
+   <div class="cartao rv"><p class="num">Parceiros</p><p>Alguns sabores levam ingredientes que não saíram da nossa cozinha: vêm de parceiros selecionados. Alguns deles a gente apresenta no Instagram.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec onde" id="onde">
+ <div class="wrap onde-grid">
+  <div class="rv">
+   <p class="olho">Onde estamos</p>
+   <h2>Vem! Abrimos todos os dias</h2>
+   <p class="end">R. Artur de Azevedo, 1147, Pinheiros</p>
+   <p class="end-sub">São Paulo, SP, 05404-013 · (11) 2579-1444</p>
+   <p class="status-grande" id="status-grande"><i></i><span>Horário</span></p>
+   <ul class="horas" id="horas"></ul>
+   <p class="delivery">Delivery pelo <a href="https://www.ifood.com.br/delivery/sao-paulo-sp/frida--mina-sorveteria-pinheiros" target="_blank" rel="noopener" data-ev="ifood">iFood</a> e pelo <a href="https://oia.99app.com/dlp9/xWiFzp" target="_blank" rel="noopener" data-ev="99food">99Food</a>: segunda a sexta, das 12h às 21h; sábado, domingo e feriados, das 11h às 21h.</p>
+   <div class="acoes">
+    <a class="btn btn-1" style="background:#fff;color:var(--vinho);box-shadow:0 6px 0 rgba(0,0,0,.18)" href="https://www.google.com/maps/dir/?api=1&amp;destination=Frida+%26+Mina+Sorveteria,+R.+Artur+de+Azevedo,+1147,+Pinheiros,+S%C3%A3o+Paulo" target="_blank" rel="noopener" data-ev="maps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Google Maps</a>
+    <a class="btn btn-2" href="https://waze.com/ul?ll=-23.5632226,-46.6825186&amp;navigate=yes" target="_blank" rel="noopener" data-ev="waze">Waze</a>
+    <a class="btn btn-2" href="tel:+551125791444" data-ev="ligar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg> Ligar</a>
+   </div>
+  </div>
+  <div class="mapa rv"><iframe title="Mapa da Frida &amp; Mina em Pinheiros" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Frida+%26+Mina+Sorveteria,+R.+Artur+de+Azevedo,+1147,+Pinheiros,+S%C3%A3o+Paulo&amp;z=16&amp;output=embed&amp;hl=pt-BR"></iframe></div>
+ </div>
+</section>
+</main>
+
+<footer class="rodape">
+ <div class="wrap">
+  <div>
+   <span class="marca"><svg viewBox="-4 -6 212 74" role="img" aria-label="Frida &amp; Mina"><g fill="none" style="stroke:#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0.0 0)" d="M0 0.5V40M0 0.5H11M0 18H9"/><path transform="translate(18.0 0)" d="M0 40V0.5H5C12.5 0.5 12.5 19 5 19H0M5.5 19L12 40"/><path transform="translate(40.5 0)" d="M-3.5 0.5H3.5M0 0.5V40M-3.5 40H3.5"/><path transform="translate(51.0 0)" d="M0 0.5V40H3C15.5 40 15.5 0.5 3 0.5Z"/><path transform="translate(70.5 0)" d="M0 40L6.5 0.5L13 40M2.3 26H10.7"/><path transform="translate(135.5 0)" d="M0 40V0.5L7.5 26L15 0.5V40"/><path transform="translate(161.0 0)" d="M-3.5 0.5H3.5M0 0.5V40M-3.5 40H3.5"/><path transform="translate(171.5 0)" d="M0 40V0.5L12 40V0.5"/><path transform="translate(190.5 0)" d="M0 40L6.5 0.5L13 40M2.3 26H10.7"/></g><g transform="translate(86.5 -4) scale(.5)"><path d="M50 4a19 19 0 0 1 18.4 23.8A16.5 16.5 0 0 1 77 60H23a16.5 16.5 0 0 1 8.6-32.2A19 19 0 0 1 50 4z" style="fill:#ffffff"/><path d="M24 58h52L50 138z" style="fill:#ffffff"/><path d="M67 106C55 90 41 72 43 51C44 37 59 37 58 50C57 63 38 72 38 89C38 105 56 109 66 89" fill="none" style="stroke:#2b1813" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+   <p>Sorvetes e casquinhas artesanais, desde 2013.</p>
+  </div>
+  <div>
+   <h3>Visite</h3>
+   <p>R. Artur de Azevedo, 1147<br>Pinheiros, São Paulo, SP<br>05404-013</p>
+  </div>
+  <div>
+   <h3>Siga e peça</h3>
+   <ul>
+    <li><a href="https://www.instagram.com/fridaemina/" target="_blank" rel="noopener">Instagram @fridaemina</a></li>
+    <li><a href="https://www.ifood.com.br/delivery/sao-paulo-sp/frida--mina-sorveteria-pinheiros" target="_blank" rel="noopener">iFood</a> · <a href="https://oia.99app.com/dlp9/xWiFzp" target="_blank" rel="noopener">99Food</a></li>
+    <li><a href="tel:+551125791444">(11) 2579-1444</a></li>
+   </ul>
+  </div>
+  <p class="credito">Site feito por <a href="https://www.instagram.com/sentiero.ai/" target="_blank" rel="noopener">Sentiero AI</a></p>
+ </div>
+</footer>
+
+<div class="barra-cel" id="barra-cel">
+ <a class="btn btn-1" href="#monte" data-ev="barra_monte">Monte seu pote</a>
+ <a class="btn btn-2" style="background:#fff" href="#onde" data-ev="barra_onde"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Como chegar</a>
+</div>
+
+<script>
+(function(){"use strict";
+var WHATSAPP_NUMBER = ""; // ex.: "551125791444" quando a Frida & Mina autorizar (o WhatsApp Business deles usa o (11) 2579-1444)
+window.dataLayer = window.dataLayer || [];
+function track(ev, extra){ var o = {event: ev}; if (extra) for (var k in extra) o[k] = extra[k]; window.dataLayer.push(o); }
+function wa(t){ return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(t); }
+function $(s, c){ return (c || document).querySelector(s); }
+function $$(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+$$("[data-ev]").forEach(function(el){ el.addEventListener("click", function(){ track(el.getAttribute("data-ev")); }); });
+
+/* ---------- menu ---------- */
+var topo = $("#topo"), pan = $("#panino");
+function fechaMenu(){ document.body.classList.remove("menu-aberto"); pan.setAttribute("aria-expanded", "false"); pan.setAttribute("aria-label", "Abrir menu"); }
+pan.addEventListener("click", function(){
+ var ab = document.body.classList.toggle("menu-aberto");
+ pan.setAttribute("aria-expanded", ab ? "true" : "false"); pan.setAttribute("aria-label", ab ? "Fechar menu" : "Abrir menu");
+});
+$$("#menu a").forEach(function(a){ a.addEventListener("click", fechaMenu); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") fechaMenu(); });
+
+/* ---------- horário (São Paulo) ---------- */
+// 0 = domingo. [abre, fecha] em minutos. Fonte: bio do Instagram e Google.
+var HORAS = {0:[660,1260],1:[720,1320],2:[720,1320],3:[720,1320],4:[720,1320],5:[720,1320],6:[660,1320]};
+var DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+var DCURTO = ["dom","seg","ter","qua","qui","sex","sáb"];
+var MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function hm(m){ var h = Math.floor(m / 60), mm = m % 60; return h + "h" + (mm ? String(mm).padStart(2, "0") : ""); }
+function agoraSP(){
+ var q = new URLSearchParams(location.search), p = {};
+ new Intl.DateTimeFormat("en-US", {timeZone: "America/Sao_Paulo", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hour12: false, weekday: "short"})
+  .formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+ var wd = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday];
+ var o = {y: +p.year, mo: +p.month, d: +p.day, dow: wd, min: (+p.hour % 24) * 60 + (+p.minute)};
+ if (q.get("t")){ var t = q.get("t").split(":"); o.min = (+t[0]) * 60 + (+t[1] || 0); }
+ if (q.get("d") !== null && q.get("d") !== ""){ var nd = +q.get("d"); var diff = nd - o.dow; var dt = new Date(Date.UTC(o.y, o.mo - 1, o.d + diff)); o.y = dt.getUTCFullYear(); o.mo = dt.getUTCMonth() + 1; o.d = dt.getUTCDate(); o.dow = nd; }
+ if (q.get("m")){ var md = q.get("m").split("-"); o.mo = +md[0]; o.d = +md[1]; }
+ return o;
+}
+var A = agoraSP();
+function statusTxt(){
+ var h = HORAS[A.dow];
+ if (A.min >= h[0] && A.min < h[1]) return {aberto: true, curto: "Aberto até " + hm(h[1]), longo: "Aberto agora, até as " + hm(h[1])};
+ if (A.min < h[0]) return {aberto: false, curto: "Abre às " + hm(h[0]), longo: "Fechado agora. Hoje abre às " + hm(h[0])};
+ var nd = (A.dow + 1) % 7;
+ return {aberto: false, curto: "Abre amanhã " + hm(HORAS[nd][0]), longo: "Fechado agora. Amanhã abre às " + hm(HORAS[nd][0])};
+}
+var st = statusTxt();
+var sT = $("#status-topo"), sG = $("#status-grande");
+sT.classList.toggle("fechado", !st.aberto); $("b", sT).textContent = st.curto;
+sG.classList.toggle("fechado", !st.aberto); $("span", sG).textContent = st.longo;
+var ordem = [1,2,3,4,5,6,0], ul = $("#horas");
+ordem.forEach(function(d){
+ var li = document.createElement("li"); if (d === A.dow) li.className = "hoje";
+ li.innerHTML = "<span>" + DIAS[d] + (d === A.dow ? " (hoje)" : "") + "</span><span>" + hm(HORAS[d][0]) + " às " + hm(HORAS[d][1]) + "</span>";
+ ul.appendChild(li);
+});
+
+/* ---------- sabores ---------- */
+// Sabores citados no Instagram em novembro de 2026 (reels de 05/11, 18/11 e 21/11).
+var SABORES = [
+ {id:"morango", nome:"Morango balsâmico", cor:"#d9707f", txt:"Morango com um toque de vinagre balsâmico."},
+ {id:"caramelo", nome:"Caramelo com flor de sal", cor:"#c98a4b", txt:"Doce e salgadinho na medida."},
+ {id:"cupuacu", nome:"Cupuaçu com chocolate", cor:"#ead7ae", pedacos:true, txt:"A fruta do Norte com chocolate."},
+ {id:"goiaba", nome:"Goiaba", cor:"#e9776b", tag:"sorbet", txt:"Fruta, água, açúcar e só."},
+ {id:"laranja", nome:"Laranja com biscoito de castanha de caju", cor:"#f0a54a", pedacos:true, txt:"Cítrico, com biscoito crocante."},
+ {id:"banana", nome:"Banana com nibs de cacau", cor:"#f1dd9a", pedacos:true, txt:"Banana com o crocante do cacau."},
+ {id:"maracuja", nome:"Maracujá", cor:"#f2c64a", txt:"Azedinho e perfumado."},
+ {id:"chocolate", nome:"Chocolate", cor:"#5f3627", txt:"O clássico, para quem não abre mão."},
+ {id:"doce", nome:"Doce de leite", cor:"#d6a46a", txt:"Clássico brasileiro, bem cremoso."},
+ {id:"cidreira", nome:"Cidreira", cor:"#e6e5bf", txt:"Leve e refrescante."},
+ {id:"flocos", nome:"Flocos", cor:"#f6eedb", pedacos:true, txt:"Creme com lascas de chocolate."}
+];
+var SC = {}; SABORES.forEach(function(s){ SC[s.id] = s; });
+function bolaSVG(s){
+ return '<svg viewBox="0 0 100 92" aria-hidden="true"><g transform="translate(3 4)" opacity=".18"><circle cx="50" cy="30" r="24"/><circle cx="27" cy="52" r="22"/><circle cx="73" cy="52" r="22"/><rect x="6" y="52" width="88" height="30" rx="14"/></g>' +
+  '<g style="fill:' + s.cor + '"><circle cx="50" cy="30" r="24"/><circle cx="27" cy="52" r="22"/><circle cx="73" cy="52" r="22"/><rect x="6" y="52" width="88" height="30" rx="14"/></g>' +
+  (s.pedacos ? '<g fill="#3b2219"><circle cx="40" cy="24" r="2.4"/><circle cx="62" cy="34" r="2"/><circle cx="24" cy="56" r="2.2"/><circle cx="52" cy="58" r="2.6"/><circle cx="76" cy="50" r="2"/><circle cx="66" cy="70" r="2.2"/><circle cx="34" cy="72" r="2"/></g>' : "") +
+  '<path d="M38 18q8-6 18-2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+var tr = $("#trilho-sabores"), opS = $("#op-sabores");
+SABORES.forEach(function(s){
+ var c = document.createElement("article"); c.className = "sabor";
+ c.innerHTML = bolaSVG(s) + (s.tag ? '<span class="tag">' + s.tag + "</span>" : "") + "<h3>" + s.nome + "</h3><p>" + s.txt + '</p><button type="button" class="add" data-s="' + s.id + '" aria-pressed="false">Pôr no pote</button>';
+ tr.appendChild(c);
+ var w = document.createElement("span");
+ w.innerHTML = '<input type="checkbox" id="s-' + s.id + '" value="' + s.id + '"><label for="s-' + s.id + '"><i class="ponto" style="background:' + s.cor + '"></i>' + s.nome + "</label>";
+ while (w.firstChild) opS.appendChild(w.firstChild);
+});
+
+/* carrosséis com setas */
+function carrossel(trilho, ant, prox){
+ function passo(){ var f = trilho.children[0]; return f ? f.getBoundingClientRect().width + 18 : 240; }
+ function atualiza(){ ant.disabled = trilho.scrollLeft < 8; prox.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 8; }
+ ant.addEventListener("click", function(){ trilho.scrollBy({left: -passo() * 2, behavior: "smooth"}); });
+ prox.addEventListener("click", function(){ trilho.scrollBy({left: passo() * 2, behavior: "smooth"}); });
+ trilho.addEventListener("scroll", atualiza, {passive: true}); window.addEventListener("resize", atualiza); atualiza();
+}
+carrossel(tr, $("#v-ant"), $("#v-prox"));
+carrossel($("#trilho-g"), $("#g-ant"), $("#g-prox"));
+
+/* ---------- monte seu pote ---------- */
+var escolhidos = [], extras = {casq: 0, sand: 0}, LIM = {casq: 40, sand: 30};
+var form = $("#form-pote"), previa = $("#previa");
+function tipo(){ return $('input[name="tipo"]:checked').value; }
+function marcaSabor(id, on){
+ var i = escolhidos.indexOf(id);
+ if (on && i < 0){ if (escolhidos.length >= 3) return false; escolhidos.push(id); }
+ if (!on && i >= 0) escolhidos.splice(i, 1);
+ return true;
+}
+function sincroniza(){
+ SABORES.forEach(function(s){
+  var on = escolhidos.indexOf(s.id) >= 0, cb = $("#s-" + s.id);
+  cb.checked = on; cb.disabled = !on && escolhidos.length >= 3;
+  var b = $('.add[data-s="' + s.id + '"]'); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "No pote" : "Pôr no pote";
+ });
+ $("#conta-sabores").textContent = escolhidos.length + " de 3";
+ if (escolhidos.length) $("#erro-sabores").hidden = true;
+ desenha(); escreve();
+}
+opS.addEventListener("change", function(e){
+ var cb = e.target; if (!cb.value) return;
+ if (!marcaSabor(cb.value, cb.checked)) cb.checked = false;
+ track("sabor_marca", {sabor: cb.value}); sincroniza();
+});
+tr.addEventListener("click", function(e){
+ var b = e.target.closest(".add"); if (!b) return;
+ var id = b.getAttribute("data-s"), on = escolhidos.indexOf(id) < 0;
+ if (on && escolhidos.length >= 3){ b.textContent = "Máximo de 3"; setTimeout(sincroniza, 1200); return; }
+ marcaSabor(id, on); track("vitrine_add", {sabor: id}); sincroniza();
+});
+var token = 0;
+function desenha(){
+ var my = ++token;
+ for (var i = 0; i < 3; i++){
+  var s = SC[escolhidos[i]], c = $("#c" + i), p = $("#p" + i);
+  if (s){ c.setAttribute("fill", s.cor); c.style.transform = "scaleY(1)"; p.style.transform = s.pedacos ? "scaleY(1)" : "scaleY(0)"; }
+  else { c.style.transform = "scaleY(0)"; p.style.transform = "scaleY(0)"; }
+ }
+ // bolas por cima do pote: a cor do último sabor
+ var g = $("#topo-bolas"), ult = SC[escolhidos[escolhidos.length - 1]];
+ g.innerHTML = ult ? '<g fill="rgba(59,34,25,.2)"><circle cx="110" cy="62" r="36"/><circle cx="72" cy="78" r="28"/><circle cx="148" cy="78" r="28"/></g><g style="fill:' + ult.cor + '"><circle cx="110" cy="62" r="34"/><circle cx="72" cy="78" r="26"/><circle cx="148" cy="78" r="26"/></g>' + (ult.pedacos ? '<g fill="#3b2219"><circle cx="98" cy="52" r="2.6"/><circle cx="124" cy="66" r="2.2"/><circle cx="70" cy="76" r="2.2"/><circle cx="150" cy="72" r="2.4"/></g>' : "") : "";
+ $("#legenda-pote").textContent = escolhidos.length ? escolhidos.map(function(id){ return SC[id].nome; }).join(" + ") : "Escolha até três sabores";
+ var ev = $("#extras-vis"), h = "", n = Math.min(extras.casq, 14);
+ for (var k = 0; k < n; k++) h += '<svg viewBox="0 0 20 30"><path d="M2 4h16L10 29z" fill="#d9a35e" stroke="#a8723a" stroke-width="1.2"/><path d="M4 8l9 9M8 4l8 8M3 13l6 6" stroke="#a8723a" stroke-width=".9"/></svg>';
+ if (extras.casq > 14) h += '<b style="align-self:center">+' + (extras.casq - 14) + "</b>";
+ for (k = 0; k < Math.min(extras.sand, 10); k++) h += '<svg class="sd" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#a8723a"/><rect x="2" y="11" width="24" height="6" fill="#f0c4b4"/></svg>';
+ if (extras.sand > 10) h += '<b style="align-self:center">+' + (extras.sand - 10) + "</b>";
+ if (my === token) ev.innerHTML = h;
+}
+$$(".cont").forEach(function(c){
+ var k = c.getAttribute("data-cont");
+ c.addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  extras[k] = Math.max(0, Math.min(LIM[k], extras[k] + (+b.getAttribute("data-d"))));
+  $("#n-" + k).textContent = extras[k]; desenha(); escreve();
+ });
+});
+$("#add-sand").addEventListener("click", function(){
+ extras.sand = Math.min(LIM.sand, extras.sand + 1); $("#n-sand").textContent = extras.sand; desenha(); escreve();
+ $("#monte").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+
+/* dias e horários de retirada */
+var boxD = $("#dias"), selH = $("#hora"), selP = $("#pessoas");
+for (var p = 5; p <= 100; p += 5){ var op = document.createElement("option"); op.value = p; op.textContent = p + " pessoas"; selP.appendChild(op); }
+op = document.createElement("option"); op.value = "mais de 100"; op.textContent = "Mais de 100"; selP.appendChild(op);
+selP.value = "20";
+var diasLista = [];
+(function(){
+ var h0 = HORAS[A.dow], inicio = (A.min + 30 > h0[1] - 30) ? 1 : 0;
+ for (var i = 0; i < 7; i++){
+  var dt = new Date(Date.UTC(A.y, A.mo - 1, A.d + inicio + i)), dow = (A.dow + inicio + i) % 7;
+  diasLista.push({dow: dow, d: dt.getUTCDate(), mo: dt.getUTCMonth(), hoje: inicio + i === 0, amanha: inicio + i === 1});
+ }
+ diasLista.forEach(function(x, i){
+  var w = document.createElement("div");
+  w.innerHTML = '<input type="radio" name="dia" id="d' + i + '" value="' + i + '"' + (i === 0 ? " checked" : "") + '><label for="d' + i + '"><small>' + (x.hoje ? "hoje" : DCURTO[x.dow]) + "</small><b>" + x.d + "</b><small>" + MESES[x.mo] + "</small></label>";
+  boxD.appendChild(w);
+ });
+})();
+function diaSel(){ return diasLista[+$('input[name="dia"]:checked').value]; }
+function horarios(){
+ var x = diaSel(), h = HORAS[x.dow], ini = h[0], atual = selH.value;
+ if (x.hoje) ini = Math.max(ini, Math.ceil((A.min + 30) / 30) * 30);
+ selH.innerHTML = "";
+ for (var m = ini; m <= h[1] - 30; m += 30){ var o = document.createElement("option"); o.value = m; o.textContent = hm(m); selH.appendChild(o); }
+ if (atual && $('option[value="' + atual + '"]', selH)) selH.value = atual;
+}
+boxD.addEventListener("change", function(){ horarios(); escreve(); });
+selH.addEventListener("change", escreve); selP.addEventListener("change", escreve);
+$("#nome").addEventListener("input", escreve); $("#obs").addEventListener("input", escreve);
+$$('input[name="tipo"]').forEach(function(r){ r.addEventListener("change", function(){ $("#campo-pessoas").hidden = tipo() !== "festa"; track("pote_tipo", {tipo: tipo()}); escreve(); }); });
+horarios();
+
+function lista(a){ return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " e " + a[a.length - 1]; }
+function mensagem(){
+ var x = diaSel(), festa = tipo() === "festa", L = [];
+ L.push("Olá, Frida & Mina! Vim pelo site.");
+ L.push(festa ? "Quero encomendar sorvete para uma festa de " + selP.value + (selP.value === "mais de 100" ? "" : "") + " pessoas." : "Quero encomendar um pote para levar.");
+ if (escolhidos.length) L.push("Sabores: " + lista(escolhidos.map(function(id){ var s = SC[id]; return s.nome.toLowerCase() + (s.tag ? " (" + s.tag + ")" : ""); })) + ".");
+ if (extras.casq) L.push("Casquinhas avulsas: " + extras.casq + ".");
+ if (extras.sand) L.push("Sanduíches de sorvete: " + extras.sand + ".");
+ var dtxt = (x.hoje ? "hoje, " : x.amanha ? "amanhã, " : "") + DIAS[x.dow].toLowerCase() + ", " + x.d + "/" + (x.mo + 1);
+ L.push("Retirada: " + dtxt + (selH.value ? ", às " + hm(+selH.value) : "") + ".");
+ var o = $("#obs").value.trim(); if (o) L.push("Observação: " + o);
+ L.push(festa ? "Pode me passar quanto de sorvete vocês sugerem, os tamanhos de pote e os valores?" : "Pode me passar os tamanhos de pote e os valores? Se algum sabor não estiver na vitrine, me avisa.");
+ var n = $("#nome").value.trim(); if (n) L.push("Meu nome é " + n + ".");
+ return L.join("\n");
+}
+function escreve(){ previa.textContent = mensagem(); }
+sincroniza();
+
+$("#enviar").addEventListener("click", function(){
+ if (!escolhidos.length && !extras.casq && !extras.sand){ $("#erro-sabores").hidden = false; $("#op-sabores").scrollIntoView({block: "center"}); return; }
+ track("pote_whatsapp", {tipo: tipo(), sabores: escolhidos.join(",")});
+ if (!WHATSAPP_NUMBER){ $("#aviso-wa").hidden = false; return; }
+ window.open(wa(mensagem()), "_blank", "noopener");
+});
+$("#copiar").addEventListener("click", function(){
+ var t = mensagem(), ok = function(){ $("#copiado").textContent = "Texto copiado. É só colar na conversa."; };
+ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function(){ $("#copiado").textContent = "Selecione o texto acima e copie."; });
+ else $("#copiado").textContent = "Selecione o texto acima e copie.";
+ track("pote_copiar");
+});
+
+/* ---------- seu signo ---------- */
+// [nome, mês início, dia início]; o signo vai até a véspera do próximo
+var SIGNOS = [["Capricórnio",12,22],["Aquário",1,20],["Peixes",2,19],["Áries",3,21],["Touro",4,20],["Gêmeos",5,21],["Câncer",6,21],["Leão",7,23],["Virgem",8,23],["Libra",9,23],["Escorpião",10,23],["Sagitário",11,22]];
+var POSTS = {"Escorpião": "https://www.instagram.com/fridaemina/p/DfSns14n4Vn/", "Sagitário": "https://www.instagram.com/fridaemina/p/DgIyYEmkqTd/"};
+function idxSigno(mo, d){
+ var v = mo * 100 + d;
+ if (v >= 1222 || v < 120) return 0;
+ for (var i = SIGNOS.length - 1; i >= 1; i--){ if (v >= SIGNOS[i][1] * 100 + SIGNOS[i][2]) return i; }
+ return 0;
+}
+function fimSigno(i){ var n = SIGNOS[(i + 1) % 12], dt = new Date(Date.UTC(2025, n[1] - 1, n[2] - 1)); return dt.getUTCDate() + "/" + (dt.getUTCMonth() + 1); }
+var si = idxSigno(A.mo, A.d), sg = SIGNOS[si];
+$("#signo-nome").textContent = sg[0];
+$("#signo-datas").textContent = sg[2] + "/" + sg[1] + " a " + fimSigno(si);
+if (POSTS[sg[0]]){
+ $("#signo-link").href = POSTS[sg[0]];
+ $("#signo-texto").textContent = "A cada temporada a gente posta os sabores que combinam com o signo. O post de " + sg[0] + " já está no nosso Instagram.";
+} else {
+ $("#signo-texto").textContent = "A cada temporada a gente posta os sabores que combinam com o signo. Fica de olho no nosso Instagram.";
+}
+var roda = $("#roda");
+[3,4,5,6,7,8,9,10,11,0,1,2].forEach(function(i){
+ var li = document.createElement("li"); if (i === si) li.className = "ativo";
+ li.innerHTML = SIGNOS[i][0] + "<small>" + SIGNOS[i][2] + "/" + SIGNOS[i][1] + "</small>";
+ roda.appendChild(li);
+});
+
+/* ---------- reveal ---------- */
+var rvs = $$(".rv");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+ var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin: "0px 0px -8% 0px"});
+ rvs.forEach(function(r){ io.observe(r); });
+} else rvs.forEach(function(r){ r.classList.add("in"); });
+})();
+</script>
+</body>
+</html>
